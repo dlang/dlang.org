@@ -27,11 +27,11 @@ These options have different prices, shipping times, shipping costs, customs and
 </div>
 
 $(P
-Also available as $(LINK2 https://gumroad.com/l/PinD, $(I pay-what-you-want) eBooks at Gumroad) and $(I free) here as $(LINK_DOWNLOAD http://ddili.org/Programming_in_D.pdf, PDF), $(LINK_DOWNLOAD http://ddili.org/Programming_in_D.epub, EPUB), $(LINK_DOWNLOAD http://ddili.org/Programming_in_D.azw3, AZW3), and $(LINK_DOWNLOAD http://ddili.org/Programming_in_D.mobi, MOBI).
+Also available as $(LINK2 https://gumroad.com/l/PinD, $(I pay-what-you-want) eBooks at Gumroad) and $(I free) here as $(LINK_DOWNLOAD https://ddili.org/ders/d.en/Programming_in_D.pdf, PDF), $(LINK_DOWNLOAD https://ddili.org/ders/d.en/Programming_in_D.epub, EPUB), $(LINK_DOWNLOAD https://ddili.org/ders/d.en/Programming_in_D.azw3, AZW3), and $(LINK_DOWNLOAD https://ddili.org/ders/d.en/Programming_in_D.mobi, MOBI).
 )
 
 $(P
-$(LINK_DOWNLOAD /Programming_in_D_code_samples.zip, Click here to download code samples as a $(C .zip) file.)
+$(LINK_DOWNLOAD https://ddili.org/ders/d.en/Programming_in_D_code_samples.zip, Click here to download code samples as a $(C .zip) file.)
 )
 
 $(H5 Online version)
