@@ -66,9 +66,9 @@ $(D_S $(TITLE),
 
     $(P The duration types can actually be found in $(CORE_TIME). They are
         $(DURATION) and $(TICK_DURATION). $(TICK_DURATION) is intended for
-        precision timing and is used primarily with $(REF_SHORT StopWatch, std,datetime)
+        precision timing and is used primarily with $(REF_SHORT StopWatch, std,datetime,stopwatch)
         and the benchmarking functions found in $(STD_DATETIME) - such as
-        $(REF_SHORT benchmark, std,datetime) - and you're unlikely to use it outside of
+        $(REF_SHORT benchmark, std,datetime,stopwatch) - and you're unlikely to use it outside of
         using them. $(DURATION), on the other hand, you're likely to use quite a
         bit.)
 
@@ -104,7 +104,7 @@ assert(duration.total!"hnsecs"() == 393_000_000_000);
         Phobos which take a duration of time take an actual $(DURATION) rather
         than a naked number (most currently take both, though the versions which
         take a naked number are going to be deprecated). For instance,
-        $(REF sleep, core,thread) takes a $(DURATION), as does
+        $(REF Thread.sleep, core,thread,osthread) takes a $(DURATION), as does
         $(REF receiveTimeout, std,concurrency). So, durations are used outside
         of just interacting with $(CORE_TIME) and $(STD_DATETIME).)
 
@@ -126,7 +126,7 @@ assert(duration.total!"hnsecs"() == 393_000_000_000);
 
     $(H3 Time Points)
 
-    $(P $(STD_DATETIME) has 4 types which represent time points.)
+    $(P $(STD_DATETIME) has 4 publicly imported types which represent time points.)
 
     $(UL
         $(LI $(DATE))
@@ -172,7 +172,7 @@ assert(tod == dateTime.timeOfDay);
         them, but you do risk problems with DST when creating a $(SYSTIME) from
         the other 3 time points unless you specifically create the $(SYSTIME)
         with a $(TIMEZONE) which doesn't have DST (such as
-        $(REF UTC, std,datetime)), since when a time zone has DST, one hour of
+        $(REF UTC, std,datetime,timezone)), since when a time zone has DST, one hour of
         the year does not exist, and another exists twice. You can also convert
         to and from unix time, which is what you're dealing with in C with
         $(D time_t).)
@@ -236,7 +236,7 @@ assert(stdTime == st.stdTime);
         C# uses, so if you need to interface with C# for any reason, converting
         between its representation of time and $(STD_DATETIME)'s representation
         is extremely easy, since no conversion is necessary.
-        $(HTTP msdn.microsoft.com/en-us/library/system.datetime.aspx,
+        $(HTTPS learn.microsoft.com/en-us/dotnet/api/system.datetime,
         C#'s $(D DateTime)) uses both the same units and epoch for its internal
         representation (which it calls $(D Ticks)) as $(SYSTIME), though unlike
         $(SYSTIME), it doesn't work with negative values (which would be B.C.)
@@ -255,7 +255,7 @@ assert(stdTime == st.stdTime);
         at all or are dealing with anything which needs to worry about DST,
         you should use $(SYSTIME). Because it keeps its time internally in UTC,
         it avoids problems with DST. And while it does have a time zone
-        component, it defaults to $(REF LocalTime, std,datetime) (which
+        component, it defaults to $(REF LocalTime, std,datetime,timezone) (which
         is the time zone type for the local time of the system), so you don't
         generally have to deal directly with time zones if you don't want to.)
 
@@ -266,7 +266,7 @@ assert(stdTime == st.stdTime);
         That's unlikely to be necessary, however (and if you think that you
         have come up with such a class which would be generally useful, please
         bring it up in the
-        $(HTTP www.digitalmars.com/NewsGroup.html, digitalmars.D newsgroup),
+        $(HTTPS forum.dlang.org, D Programming Language Forum),
         since if it's truly generally useful, we may want some version of it in
         $(STD_DATETIME)). Read their documentation for more details. Most
         applications shouldn't have to worry about time zones though, beyond
@@ -564,12 +564,12 @@ immutable tzWithoutDST = new SimpleTimeZone(utcOffset);
          values between $(STD_DATE) and $(STD_DATETIME).
          $(D std.date.Date)'s $(D weekday) property gives Sunday a value of
          1, but $(D std.date.weekDay) gives Sunday a value of 0.
-         $(REF DayOfWeek, std,datetime) gives Sunday a value of 0. So,
+         $(REF_SHORT Date.dayOfWeek, std,datetime,date) gives Sunday a value of 0. So,
          depending on which part of $(STD_DATE) you're dealing with it, it
          may or may not match what $(STD_DATETIME) is doing for the numerical
          values of weekdays. Months have a similar problem.
          $(D std.date.Date)'s $(D month) property gives January a value of
-         1 - which matches what $(REF Month, std,datetime) does - but
+         1 - which matches what $(REF_SHORT Date.month, std,datetime,date) does - but
          $(D std.date.monthFromTime) gives January a value of 0. So,
          just as with the days of the week, you have to be careful with the
          numerical values of the months. Whether $(STD_DATETIME) matches what
@@ -727,13 +727,13 @@ int dateFromNthWeekdayOfMonth(int year, Month month,
                   $(D Clock.currTime()). Its internal time is in UTC
                   regardless.))
         $(TR $(TD $(D DosFileTime))
-             $(TD $(REF_SHORT DosFileTime, std,datetime)))
+             $(TD $(REF_SHORT DosFileTime, std,datetime,systime)))
         $(TR $(TD $(D toDtime))
-             $(TD $(REF_SHORT DosFileTimeToSysTime, std,datetime)))
+             $(TD $(REF_SHORT DosFileTimeToSysTime, std,datetime,systime)))
         $(TR $(TD $(D toDosFileTime))
-             $(TD $(REF_SHORT SysTimeToDosFileTime, std,datetime)))
+             $(TD $(REF_SHORT SysTimeToDosFileTime, std,datetime,systime)))
         $(TR $(TD $(D benchmark))
-             $(TD $(REF_SHORT benchmark, std,datetime)))
+             $(TD $(REF_SHORT benchmark, std,datetime,stopwatch)))
     )
 
     $(P Note that I'm not an expert on what does and doesn't work in
@@ -753,12 +753,12 @@ int dateFromNthWeekdayOfMonth(int year, Month month,
         $(STD_DATETIME) and will get you well on your way to being able to
         migrate your code from $(STD_DATE) to $(STD_DATETIME). If you have any
         further questions, please ask them on the
-        $(HTTP www.digitalmars.com/NewsGroup.html, digitalmars.D.learn newsgroup).
+        $(HTTPS forum.dlang.org/group/learn, D Programming Language Forum Learn Group).
         And if there's a major use case of $(STD_DATE) which is not easy to
         convert over to $(STD_DATETIME) which I missed in this
         article and you think should be in it, please feel free to bring it up
         on the
-        $(HTTP www.digitalmars.com/NewsGroup.html, digitalmars.D newsgroup),
+        $(HTTPS forum.dlang.org, D Programming Language Forum),
         and if need be, I'll update this article with the relevant information.)
  )
 
@@ -772,22 +772,22 @@ Macros:
     STD_DATE=$(D std.date)
     STD_FILE=$(MREF std,file)
 
-    DATE=$(REF_SHORT Date, std,datetime)
-    DATETIME=$(REF_SHORT DateTime, std,datetime)
+    DATE=$(REF_SHORT Date, std,datetime,date)
+    DATETIME=$(REF_SHORT DateTime, std,datetime,date)
     DURATION=$(REF_SHORT Duration, core,time)
     FRACSEC=$(REF_SHORT FracSec, core,time)
-    INTERVAL=$(REF_SHORT Interval, std,datetime)
-    LOCALTIME=$(REF_SHORT LocalTime, std,datetime)
-    NEGINF_INTERVAL=$(REF_SHORT NegInfInterval, std,datetime)
-    POSINF_INTERVAL=$(REF_SHORT PosInfInterval, std,datetime)
-    POSIXTZ=$(REF_SHORT PosixTimeZone, std,datetime)
+    INTERVAL=$(REF_SHORT Interval, std,datetime,interval)
+    LOCALTIME=$(REF_SHORT LocalTime, std,datetime,timezone)
+    NEGINF_INTERVAL=$(REF_SHORT NegInfInterval, std,datetime,interval)
+    POSINF_INTERVAL=$(REF_SHORT PosInfInterval, std,datetime,interval)
+    POSIXTZ=$(REF_SHORT PosixTimeZone, std,datetime,timezone)
     STOPWATCH=$(REF_SHORT StopWatch, std,datetime)
-    SIMPLETZ=$(REF_SHORT SimpleTimeZone, std,datetime)
+    SIMPLETZ=$(REF_SHORT SimpleTimeZone, std,datetime,timezone)
     SUBNAV=$(SUBNAV_ARTICLES)
-    SYSTIME=$(REF_SHORT SysTime, std,datetime)
-    TIMEOFDAY=$(REF_SHORT TimeOfDay, std,datetime)
+    SYSTIME=$(REF_SHORT SysTime, std,datetime,systime)
+    TIMEOFDAY=$(REF_SHORT TimeOfDay, std,datetime,date)
     TICK_DURATION=$(REF_SHORT TickDuration, core,time)
-    TIMEZONE=$(REF_SHORT TimeZone, std,datetime)
-    UTC=$(REF_SHORT UTC, std,datetime)
-    WINDOWSTZ=$(REF_SHORT WindowsTimeZone, std,datetime)
+    TIMEZONE=$(REF_SHORT TimeZone, std,datetime,timezone)
+    UTC=$(REF_SHORT UTC, std,datetime,timezone)
+    WINDOWSTZ=$(REF_SHORT WindowsTimeZone, std,datetime,timezone)
     _=
