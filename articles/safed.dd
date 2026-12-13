@@ -104,9 +104,7 @@ int printf (const char * restrict format, ...); )
         When is the match between the format and the argument list checked? Not at compile time&mdash;the compiler has no understanding of the format string (although some compilers may issue warnings if the string is statically known). At runtime then? Well, guess again. Consider this: If the programmer makes a mistake of calling printf with too few arguments, he or she will not get a nice error code or exception. Here's what the C Standard says about this situation:
         )
 
-<table border="1" cellpadding="4" cellspacing="0"><tr><td bgcolor="#ffffcc">
-        If there are insufficient arguments for the format, the behavior is undefined.
-</td></tr></table>
+        $(CSTDQUOTE If there are insufficient arguments for the format, the behavior is undefined.)
 
         $(P
         Undefined behavior is the worst thing that may happen to a program. If you're lucky, the program will fault and terminate without prejudice. If you're not so lucky, the program will continue in a compromised state and, in the worst case, it will execute malicious code that will take over your computer.
@@ -125,17 +123,13 @@ printf (format);        )
         Guess what happens. Inside $(CODE printf) the pointer is dereferenced and then all bets are off. Again, citing the C Standard,
         )
 
-<table border="1" cellpadding="4" cellspacing="0"><tr><td bgcolor="#ffffcc">
-        If an invalid value has been assigned to the pointer, the behavior of the unary * operator is undefined.
-</td></tr></table>
+        $(CSTDQUOTE If an invalid value has been assigned to the pointer, the behavior of the unary * operator is undefined.)
 
         $(P
         Let's talk about pointers some more. Every memory allocation returns a valid pointer (unless the program runs out of memory). You might think that dereferencing such a pointer would be safe. That is correct as long as your program doesn't free the allocated memory thus ending the lifetime of the object. After that, you are dealing with a dangling pointer and all bets are off. Again, the C Standard is pretty upfront about it.
         )
 
-<table border="1" cellpadding="4" cellspacing="0"><tr><td bgcolor="#ffffcc">
-        Among the invalid values for dereferencing a pointer by the unary * operator are a null pointer, an address inappropriately aligned for the type of object pointed to, and the address of an object after the end of its lifetime.
-</td></tr></table>
+        $(CSTDQUOTE Among the invalid values for dereferencing a pointer by the unary * operator are a null pointer, an address inappropriately aligned for the type of object pointed to, and the address of an object after the end of its lifetime.)
 
         $(P
         As you can see, C was not designed for the faint of heart. It's a low-level language and the programmer better know what he or she is doing or suffer the consequences.
@@ -264,3 +258,11 @@ $(P Many thanks go to the rest of the D design team for valuable feedback and co
 Macros:
         TITLE=SafeD
         SUBNAV=$(SUBNAV_ARTICLES)
+        CSTDQUOTE=<table class="c-std-quote"><tr><td>$0</tr></tr></table>
+        EXTRA_HEADERS=$(T style,
+        .c-std-quote { background: #FFFFCC; }
+        @media (prefers-color-scheme: dark)
+        {
+            .c-std-quote { background: #3D3D00; }
+        }
+        )
