@@ -203,6 +203,7 @@ MOD_EXCLUDES_PRERELEASE=$(addprefix --ex=, \
 	std.digest.digest \
 	std.windows.registry \
 	std.typetuple \
+	etc.c.odbc.odbc32 etc.c.odbc.odbc64 \
 	msvc_dmc msvc_lib \
 	dmd.libmach dmd.libmscoff \
 	dmd.scanmach dmd.scanmscoff \
