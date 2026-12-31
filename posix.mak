@@ -829,7 +829,7 @@ test: test_dspec test/next_version.sh all | $(STABLE_DMD) $(DUB)
 	@grep -n -P "\t" $$(find . -type f -name "*.dd" | grep -v .generated) ; test $$? -eq 1
 	@echo "Checking DDoc's output"
 	$(STABLE_RDMD) -main -unittest tools/check_ddoc.d
-	$(STABLE_RDMD) tools/check_ddoc.d $$(find $W -type f -name "*.html" -not -path "$W/phobos/*")
+	find $W -type f -name "*.html" -not -path "$W/phobos/*" -print0 | xargs -0 bash -c '$(STABLE_RDMD) tools/check_ddoc.d "$$@"'
 	@echo "Executing ddoc_preprocessor tests"
 	$(DUB) test --compiler=${STABLE_DMD} --root ddoc
 	@echo "Executing next_version tests"
